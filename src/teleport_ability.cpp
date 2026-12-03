@@ -10,7 +10,7 @@ const int kStartEnergyCost = 30;
 const int kMinEnergyCost = 5;
 const int kEnergyCostReduction = 5;
 const int kRange = 5;
-}  // namespace
+}
 
 TeleportAbility::TeleportAbility() : level_(1), energy_cost_(kStartEnergyCost) {}
 

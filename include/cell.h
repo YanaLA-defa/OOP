@@ -18,9 +18,7 @@ public:
 	bool IsPassable() const;
 	int GetMoveCost() const;
 
-	// Видна сейчас.
 	bool IsVisible() const;
-	// Когда-либо была увидена игроком.
 	bool IsDiscovered() const;
 	void SetVisible(bool is_visible);
 

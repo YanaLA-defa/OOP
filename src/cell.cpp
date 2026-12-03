@@ -36,7 +36,6 @@ void Cell::AddStatus(std::unique_ptr<IStatus> status) {
 	}
 }
 
-// Убирает и возвращает один случайный статус клетки (или nullptr, если их нет).
 std::unique_ptr<IStatus> Cell::PopRandomStatus() {
 	if (statuses_.empty()) {
 		return nullptr;

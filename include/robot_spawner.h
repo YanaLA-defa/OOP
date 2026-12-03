@@ -4,7 +4,6 @@
 #include "ability_type.h"
 #include "robot.h"
 
-// Создаёт готовых роботов игрока, союзников и врагов.
 class RobotSpawner {
 public:
 	Robot CreatePlayer(AbilityType start_ability) const;

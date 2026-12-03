@@ -4,7 +4,6 @@
 
 class Game;
 
-// ИИ роботов под управлением компьютера (враги и союзники).
 class BotController {
 public:
 	void TakeTurn(Game& game, int robot_index);

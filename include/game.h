@@ -15,7 +15,6 @@
 #include "robot_factory.h"
 #include "robot_spawner.h"
 
-// Игровой мир и правила: поле, роботы, заводы, ходы, движение и условия победы.
 class Game {
 public:
 	Game(GameField field, Renderer* renderer, ConsoleInput* input);
@@ -35,7 +34,6 @@ public:
 	bool IsFactoryAt(Position position) const;
 	bool IsPositionOccupied(Position position) const;
 
-	// Один шаг робота. Если на клетке другой робот, происходит взаимодействие.
 	MoveResult MoveRobot(int index, int delta_x, int delta_y);
 
 	bool CheckWin() const;

@@ -36,7 +36,7 @@ bool ConsoleInput::AskDirection(int& delta_x, int& delta_y) {
 	std::cout << "Куда идти (w/a/s/d): ";
 	char key = 0;
 	if (!(std::cin >> key)) {
-		TryReadInt(delta_x);  // сбросит ошибку потока или сообщит о конце ввода
+		TryReadInt(delta_x);
 		return false;
 	}
 	DiscardRestOfLine();

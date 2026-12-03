@@ -1,6 +1,5 @@
 #pragma once
 
-// Набор начальных характеристик робота. Корректность значений проверяет конструктор Robot.
 struct RobotStats {
 	int health;
 	int max_health;

@@ -84,7 +84,6 @@ MoveResult Game::MoveRobot(int index, int delta_x, int delta_y) {
 	if (std::abs(delta_x) + std::abs(delta_y) != 1) {
 		return MoveResult::kBlocked;
 	}
-	// Замедленный робот не может двигаться.
 	if (!robot.IsAlive() || robot.HasStatus(StatusType::kSlow)) {
 		return MoveResult::kBlocked;
 	}
@@ -106,7 +105,6 @@ MoveResult Game::MoveRobot(int index, int delta_x, int delta_y) {
 		return MoveResult::kBlocked;
 	}
 	robot.SetPosition(target);
-	// Клетка накладывает на робота один свой случайный статус и теряет его.
 	robot.AddStatus(field_.TakeRandomCellStatus(target));
 	return MoveResult::kMoved;
 }
@@ -159,7 +157,6 @@ void Game::AddRobot(Robot robot, Position position) {
 	robots_.push_back(std::move(robot));
 }
 
-// Ставит робота на случайную свободную проходимую клетку. Если не нашлось - робот не создаётся.
 bool Game::TryPlaceAtRandomPosition(Robot robot) {
 	for (int attempt = 0; attempt < kMaxPlacementAttempts; ++attempt) {
 		Position position(std::rand() % field_.GetWidth(), std::rand() % field_.GetHeight());
@@ -187,7 +184,6 @@ void Game::SpawnFactoryEnemies() {
 	}
 }
 
-// Враг появляется на первой свободной проходимой клетке рядом с заводом.
 void Game::SpawnEnemyNear(const RobotFactory& factory) {
 	for (const Position& occupied : factory.GetOccupiedPositions()) {
 		for (int i = 0; i < kDirectionsCount; ++i) {
@@ -200,7 +196,6 @@ void Game::SpawnEnemyNear(const RobotFactory& factory) {
 	}
 }
 
-// В конце хода каждый живой робот восстанавливает энергию и очки движения, обновляются статусы.
 void Game::EndTurn() {
 	for (Robot& robot : robots_) {
 		if (robot.IsAlive()) {

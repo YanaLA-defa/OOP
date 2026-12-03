@@ -9,7 +9,6 @@ namespace {
 const int kTeleportMinDistance = 2;
 }
 
-// За ход робот применяет способности (пока хватает энергии), затем идёт к ближайшему противнику.
 void BotController::TakeTurn(Game& game, int robot_index) {
 	int target_index = FindNearestOpponent(game, robot_index);
 	UseAbilities(game, robot_index, target_index);
@@ -58,7 +57,6 @@ void BotController::UseAbilities(Game& game, int robot_index, int target_index) 
 	}
 }
 
-// Телепортируется на клетку в радиусе способности, которая ближе всего к цели.
 bool BotController::TryTeleportTowards(Game& game, int robot_index, int ability_index,
 									   Position goal) {
 	Robot& robot = game.GetRobotRef(robot_index);
@@ -88,7 +86,6 @@ bool BotController::TryTeleportTowards(Game& game, int robot_index, int ability_
 	return robot.UseAbility(game, ability_index, best);
 }
 
-// Идёт по оси с наибольшим расстоянием, а если путь закрыт - по другой оси.
 void BotController::MoveTowards(Game& game, int robot_index, int target_index) {
 	if (target_index == -1) {
 		return;

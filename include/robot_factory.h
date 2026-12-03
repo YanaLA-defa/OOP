@@ -13,7 +13,6 @@ public:
 	int GetTurnsSinceSpawn() const;
 	std::vector<Position> GetOccupiedPositions() const;
 	bool OccupiesPosition(Position position) const;
-	// Вызывается в конце хода. Возвращает true, если пора создать врага.
 	bool Tick();
 
 private:

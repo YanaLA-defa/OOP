@@ -11,7 +11,6 @@
 class Game;
 class Robot;
 
-// Ход игрока: обработка его команд и выбор наград за повышение ранга.
 class PlayerController {
 public:
 	explicit PlayerController(ConsoleInput* input);

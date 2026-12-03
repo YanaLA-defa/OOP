@@ -82,7 +82,6 @@ void PlayerController::HandleLevelUp(Game& game) {
 	}
 }
 
-// Игрок выбирает: получить ещё одну способность (если не все получены) или улучшить имеющуюся.
 void PlayerController::ApplyLevelUpReward(Game& game, Robot& player) {
 	std::vector<std::unique_ptr<IAbility>> new_abilities = CreateMissingAbilities(player);
 	bool can_add = !new_abilities.empty();

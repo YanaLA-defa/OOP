@@ -3,8 +3,6 @@
 #include <cstdlib>
 
 namespace {
-// Порядок: здоровье, макс. здоровье, атака, энергия, макс. энергия,
-//          опыт, опыт до ранга, скорость, дальность видимости.
 const RobotStats kPlayerStats = {100, 100, 20, 100, 100, 0, 50, 3, 4};
 const RobotStats kAllyStats = {50, 50, 30, 50, 50, 0, 50, 2, 2};
 const RobotStats kEnemyStats = {50, 50, 10, 50, 50, 0, 50, 2, 3};
@@ -22,7 +20,6 @@ Robot RobotSpawner::CreateAlly() const {
 	return ally;
 }
 
-// Враг получает случайную способность: Лечение или Телепортация.
 Robot RobotSpawner::CreateEnemy() const {
 	Robot enemy(true, kEnemyStats);
 	bool gets_heal = std::rand() % 2 == 0;

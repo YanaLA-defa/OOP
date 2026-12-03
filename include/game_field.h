@@ -9,7 +9,6 @@
 
 class GameField {
 public:
-	// Допустимый размер поля задан константами класса, обойти проверку нельзя.
 	GameField(int width, int height);
 
 	int GetWidth() const;
@@ -20,7 +19,6 @@ public:
 	bool IsPassable(Position position) const;
 	const Cell& GetCell(Position position) const;
 
-	// Забирает один случайный статус клетки (после этого он с клетки пропадает).
 	std::unique_ptr<IStatus> TakeRandomCellStatus(Position position);
 	void UpdateVisibility(Position center, int sight_range);
 

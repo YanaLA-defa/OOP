@@ -94,7 +94,6 @@ std::string ConsoleRenderer::GetCellSymbol(const Game& game, Position position) 
 	return symbol;
 }
 
-// Вне поля зрения известны только то, что игрок уже видел: стены и завод.
 std::string ConsoleRenderer::GetRememberedSymbol(const Game& game, Position position) const {
 	const Cell& cell = game.GetCell(position);
 	if (cell.IsDiscovered()) {

@@ -10,7 +10,6 @@ const int kUpgradeHealBonus = 10;
 
 HealAbility::HealAbility() : level_(1), heal_amount_(kStartHealAmount) {}
 
-// Лечит самого робота. Излишек сверх максимума Robot::Heal превращает в щит.
 bool HealAbility::Use(Game&, Robot& user, Position) {
 	user.Heal(heal_amount_);
 	return true;

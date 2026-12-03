@@ -10,7 +10,7 @@ const int kKillExp = 25;
 const int kLevelUpHealthBonus = 10;
 const int kLevelUpAttackBonus = 2;
 const int kEnergyRestoreDivisor = 4;
-}  // namespace
+}
 
 Robot::Robot(bool is_enemy, const RobotStats& stats)
 	: health_(0),
@@ -69,7 +69,6 @@ void Robot::TakeDamage(int damage) {
 	SetHealth(health_ - damage);
 }
 
-// Лечение сверх максимума здоровья превращается в щит на величину излишка.
 void Robot::Heal(int amount) {
 	if (amount <= 0 || !IsAlive()) {
 		return;
@@ -91,7 +90,6 @@ void Robot::DealDamageTo(Robot& target, int damage) {
 	}
 }
 
-// Враг получает урон, союзник - лечение.
 void Robot::InteractWith(Robot& other) {
 	if (is_enemy_ != other.is_enemy_) {
 		DealDamageTo(other, attack_);
@@ -165,7 +163,6 @@ std::vector<IAbility*> Robot::GetAbilities() {
 	return result;
 }
 
-// Перегрузка блокирует способность и снимается при самой попытке её применить.
 bool Robot::UseAbility(Game& game, int ability_index, Position target_position) {
 	if (ability_index < 0 || ability_index >= static_cast<int>(abilities_.size())) {
 		return false;
@@ -185,7 +182,6 @@ bool Robot::UseAbility(Game& game, int ability_index, Position target_position) 
 	return true;
 }
 
-// Одинаковые по типу статусы объединяются в один.
 void Robot::AddStatus(std::unique_ptr<IStatus> status) {
 	if (status == nullptr) {
 		return;
