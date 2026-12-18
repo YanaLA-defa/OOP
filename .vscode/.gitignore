@@ -1,0 +1,17 @@
+
+# Compiled files
+bin/
+*.exe
+*.o
+*.out
+
+# Debug files
+*.pdb
+
+# IDE
+.vs/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
